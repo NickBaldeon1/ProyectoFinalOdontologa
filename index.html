@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Keyla Kely - Odontología Moderna</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- FullCalendar CSS -->
+    <link href='https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css' rel='stylesheet'>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FullCalendar Core -->
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js'></script>
+</head>
+<body>
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <div class="container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-tooth"></i>
+                <h2>Dr. Keyla Kely</h2>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#pacientes">
+                        <i class="fas fa-users"></i>
+                        <span>Pacientes</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#citas">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Citas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#tratamientos">
+                        <i class="fas fa-stethoscope"></i>
+                        <span>Tratamientos</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#finanzas">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Finanzas</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#configuracion">
+                        <i class="fas fa-cog"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+                <li class="nav-item" id="logout-btn">
+                    <a href="#">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="user-info">
+                    <h4>Dr. Keyla Kely</h4>
+                    <p>Odontóloga</p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <p>Bienvenida de vuelta, Dra. Keyla</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar...">
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Cards -->
+            <div class="dashboard-grid">
+                <div id="citas-hoy-card" class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>8</h3>
+                        <p>Citas Hoy</p>
+                        <span class="trend positive">+2 desde ayer</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>156</h3>
+                        <p>Pacientes Activos</p>
+                        <span class="trend positive">+12 este mes</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>$12,450</h3>
+                        <p>Ingresos del Mes</p>
+                        <span class="trend positive">+8.5% vs mes anterior</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>4.9</h3>
+                        <p>Calificación Promedio</p>
+                        <span class="trend positive">+0.2 puntos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity & Upcoming Appointments -->
+            <div class="content-grid">
+                <div class="section">
+                    <h2>Próximas Citas</h2>
+                    <div class="appointments-list">
+                        <div class="appointment-item">
+                            <div class="appointment-time">
+                                <span class="time">09:00</span>
+                                <span class="date">Hoy</span>
+                            </div>
+                            <div class="appointment-details">
+                                <h4>María González</h4>
+                                <p>Limpieza dental</p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                Confirmada
+                            </div>
+                        </div>
+
+                        <div class="appointment-item">
+                            <div class="appointment-time">
+                                <span class="time">11:30</span>
+                                <span class="date">Hoy</span>
+                            </div>
+                            <div class="appointment-details">
+                                <h4>Carlos Rodríguez</h4>
+                                <p>Consulta general</p>
+                            </div>
+                            <div class="appointment-status pending">
+                                Pendiente
+                            </div>
+                        </div>
+
+                        <div class="appointment-item">
+                            <div class="appointment-time">
+                                <span class="time">14:00</span>
+                                <span class="date">Hoy</span>
+                            </div>
+                            <div class="appointment-details">
+                                <h4>Ana Martínez</h4>
+                                <p>Ortodoncia</p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                Confirmada
+                            </div>
+                        </div>
+
+                        <div class="appointment-item">
+                            <div class="appointment-time">
+                                <span class="time">16:30</span>
+                                <span class="date">Hoy</span>
+                            </div>
+                            <div class="appointment-details">
+                                <h4>Luis Pérez</h4>
+                                <p>Extracción</p>
+                            </div>
+                            <div class="appointment-status confirmed">
+                                Confirmada
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>Actividad Reciente</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Nuevo paciente registrado</h4>
+                                <p>Laura Fernández se registró como nueva paciente</p>
+                                <span class="activity-time">Hace 2 horas</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Cita confirmada</h4>
+                                <p>María González confirmó su cita para mañana</p>
+                                <span class="activity-time">Hace 3 horas</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Nueva reseña</h4>
+                                <p>Carlos Rodríguez dejó una reseña de 5 estrellas</p>
+                                <span class="activity-time">Hace 5 horas</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Tratamiento completado</h4>
+                                <p>Se completó el tratamiento de ortodoncia de Ana</p>
+                                <span class="activity-time">Ayer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="finanzas-section" class="page-section" style="display: none;">
+                <div class="section">
+                    <h2>Análisis de Ganancias Mensuales</h2>
+                    <canvas id="finances-chart"></canvas>
+                </div>
+            </div>
+
+            <div id="citas-section" class="page-section" style="display: none;">
+                <div class="section">
+                    <h2>Calendario de Citas</h2>
+                    <div id="calendar-container" style="margin-top: 2rem;"></div>
+                </div>
+            </div>
+
+            <!-- Appointment Modal -->
+            <div id="appointment-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Agendar Nueva Cita</h3>
+                        <button id="close-modal-btn" class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="appointment-form">
+                            <input type="hidden" id="appointment-date">
+                            <div class="input-group">
+                                <label for="patient-name">Nombre del Paciente</label>
+                                <input type="text" id="patient-name" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="patient-age">Edad</label>
+                                <input type="number" id="patient-age" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="patient-phone">Teléfono</label>
+                                <input type="tel" id="patient-phone" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="treatment">Tratamiento</label>
+                                <textarea id="treatment" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Guardar Cita</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Detail Modal -->
+            <div id="event-detail-modal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Detalles de la Cita</h3>
+                        <button id="close-detail-modal-btn" class="close-btn">&times;</button>
+                    </div>
+                    <div class="modal-body" id="event-details-content">
+                        <p><strong>Paciente:</strong> <span id="detail-patient-name"></span></p>
+                        <p><strong>Fecha:</strong> <span id="detail-appointment-date"></span></p>
+                        <p><strong>Tratamiento:</strong> <span id="detail-treatment"></span></p>
+                        <p><strong>Edad:</strong> <span id="detail-patient-age"></span></p>
+                        <p><strong>Teléfono:</strong> <span id="detail-patient-phone"></span></p>
+                        <div id="monthly-patients-container"></div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="js/calendar.js"></script>
+</body>
+</html> 
