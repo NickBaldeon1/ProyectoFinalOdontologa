@@ -1,0 +1,109 @@
+# =============================================================================
+# DOCKER COMPOSE PARA DESARROLLO - SISTEMA DE CITAS ODONTOLÓGICAS
+# =============================================================================
+# Este archivo está optimizado para desarrollo con hot reload y debugging
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # -------------------------------------------------------------------------
+  # SERVICIO PRINCIPAL - DESARROLLO
+  # -------------------------------------------------------------------------
+  odontologa-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development  # Usar target de desarrollo si existe
+    container_name: odontologa-dev
+    ports:
+      - "8080:8080"  # Puerto principal
+      - "9229:9229"  # Puerto para debugging de Node.js
+    environment:
+      - NODE_ENV=development
+      - PORT=8080
+      - DEBUG=*
+    volumes:
+      # Montar código fuente para hot reload
+      - .:/app
+      - /app/node_modules  # Excluir node_modules del volumen
+    networks:
+      - odontologa-dev-network
+    restart: unless-stopped
+    # Comando para desarrollo con hot reload
+    command: ["npm", "run", "serve"]
+    # Configuración para debugging
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+
+  # -------------------------------------------------------------------------
+  # SERVICIO DE TESTING - DESARROLLO
+  # -------------------------------------------------------------------------
+  odontologa-test-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odontologa-test-dev
+    environment:
+      - NODE_ENV=test
+      - PORT=8081
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - odontologa-dev-network
+    command: ["npm", "run", "test:watch"]
+    profiles:
+      - testing
+
+  # -------------------------------------------------------------------------
+  # SERVICIO DE LINTING - DESARROLLO
+  # -------------------------------------------------------------------------
+  odontologa-lint:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odontologa-lint
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - odontologa-dev-network
+    command: ["npm", "run", "lint"]
+    profiles:
+      - linting
+
+  # -------------------------------------------------------------------------
+  # SERVIDOR DE ARCHIVOS ESTÁTICOS - DESARROLLO
+  # -------------------------------------------------------------------------
+  odontologa-static:
+    image: nginx:alpine
+    container_name: odontologa-static-dev
+    ports:
+      - "8082:80"
+    volumes:
+      - .:/usr/share/nginx/html:ro
+      - ./nginx-dev.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - odontologa-dev-network
+    restart: unless-stopped
+    profiles:
+      - static
+
+# =============================================================================
+# REDES
+# =============================================================================
+networks:
+  odontologa-dev-network:
+    driver: bridge
+    name: odontologa-dev-net
+
+# =============================================================================
+# VOLÚMENES
+# =============================================================================
+volumes:
+  # Volumen para node_modules (para mejorar performance)
+  node_modules:
+    driver: local

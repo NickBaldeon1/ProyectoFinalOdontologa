@@ -1,0 +1,148 @@
+# =============================================================================
+# DOCKER COMPOSE PARA SISTEMA DE CITAS ODONTOLÓGICAS
+# =============================================================================
+# Este archivo define los servicios necesarios para ejecutar la aplicación
+# Incluye configuración para desarrollo, testing y producción
+# =============================================================================
+
+version: '3.8'
+
+# =============================================================================
+# SERVICIOS
+# =============================================================================
+services:
+  # -------------------------------------------------------------------------
+  # SERVICIO PRINCIPAL - APLICACIÓN WEB
+  # -------------------------------------------------------------------------
+  odontologa-app:
+    # Configuración de la imagen
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Argumentos de construcción (opcionales)
+      args:
+        - NODE_ENV=production
+    
+    # Nombre del contenedor
+    container_name: odontologa-web
+    
+    # Puertos expuestos
+    ports:
+      - "8080:8080"  # Puerto principal
+      - "8081:8081"  # Puerto alternativo para desarrollo
+    
+    # Variables de entorno
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - APP_NAME=Clínica Dental Premium
+    
+    # Volúmenes para desarrollo (opcional)
+    volumes:
+      # Montar código fuente para desarrollo en vivo
+      - ./index.html:/app/index.html:ro
+      - ./main.js:/app/main.js:ro
+      - ./admin.html:/app/admin.html:ro
+      - ./admin.js:/app/admin.js:ro
+      - ./animations.js:/app/animations.js:ro
+      - ./resources:/app/resources:ro
+    
+    # Configuración de red
+    networks:
+      - odontologa-network
+    
+    # Configuración de reinicio
+    restart: unless-stopped
+    
+    # Configuración de salud
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/index.html"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # -------------------------------------------------------------------------
+  # SERVICIO DE TESTING (OPCIONAL)
+  # -------------------------------------------------------------------------
+  odontologa-test:
+    # Usar la misma imagen base
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    # Nombre del contenedor de testing
+    container_name: odontologa-test
+    
+    # Variables de entorno para testing
+    environment:
+      - NODE_ENV=test
+      - PORT=8082
+    
+    # Comando para ejecutar pruebas
+    command: ["npm", "test"]
+    
+    # Volúmenes para testing
+    volumes:
+      - ./tests:/app/tests:ro
+      - ./package.json:/app/package.json:ro
+      - ./jest.config.js:/app/jest.config.js:ro
+    
+    # Red para testing
+    networks:
+      - odontologa-network
+    
+    # Ejecutar solo cuando se necesite
+    profiles:
+      - testing
+
+  # -------------------------------------------------------------------------
+  # SERVIDOR NGINX (OPCIONAL - PARA PRODUCCIÓN)
+  # -------------------------------------------------------------------------
+  nginx:
+    # Imagen de Nginx
+    image: nginx:alpine
+    
+    # Nombre del contenedor
+    container_name: odontologa-nginx
+    
+    # Puertos
+    ports:
+      - "80:80"
+      - "443:443"
+    
+    # Volúmenes para configuración
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro  # Certificados SSL (si los tienes)
+    
+    # Dependencias
+    depends_on:
+      - odontologa-app
+    
+    # Red
+    networks:
+      - odontologa-network
+    
+    # Reinicio
+    restart: unless-stopped
+    
+    # Solo para producción
+    profiles:
+      - production
+
+# =============================================================================
+# REDES
+# =============================================================================
+networks:
+  odontologa-network:
+    driver: bridge
+    name: odontologa-net
+
+# =============================================================================
+# VOLÚMENES (OPCIONAL)
+# =============================================================================
+volumes:
+  # Volumen para datos persistentes (si los necesitas)
+  odontologa-data:
+    driver: local

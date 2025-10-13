@@ -1,0 +1,117 @@
+# =============================================================================
+# .DOCKERIGNORE PARA SISTEMA DE CITAS ODONTOLÓGICAS
+# =============================================================================
+# Este archivo le dice a Docker qué archivos NO incluir en la imagen
+# Esto reduce el tamaño de la imagen y mejora la seguridad
+# =============================================================================
+
+# =============================================================================
+# ARCHIVOS DE DESARROLLO Y TESTING
+# =============================================================================
+# Archivos de pruebas (ya que es una aplicación web estática)
+tests/
+coverage/
+*.test.js
+*.spec.js
+
+# Archivos de configuración de testing
+jest.config.js
+.eslintrc.js
+
+# Archivos de documentación de testing
+TESTING.md
+GUIA_TESTING_PARA_PRINCIPIANTES.md
+UBICACION_ARCHIVOS_TESTING.md
+INDICE_COMPLETO_TESTING.md
+
+# Scripts de testing
+install-tests.sh
+
+# =============================================================================
+# ARCHIVOS DE NODE.JS
+# =============================================================================
+# Dependencias de Node.js (se instalarán durante la construcción)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Archivos de configuración de Node.js
+.npmrc
+.yarnrc
+
+# =============================================================================
+# ARCHIVOS DE GIT
+# =============================================================================
+# Control de versiones
+.git/
+.gitignore
+.gitattributes
+
+# =============================================================================
+# ARCHIVOS DE DOCUMENTACIÓN
+# =============================================================================
+# Documentación que no es necesaria en producción
+README.md
+design.md
+project_outline.md
+interaction.md
+
+# =============================================================================
+# ARCHIVOS DE SISTEMA
+# =============================================================================
+# Archivos del sistema operativo
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# =============================================================================
+# ARCHIVOS DE EDITOR
+# =============================================================================
+# Configuración de editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# =============================================================================
+# ARCHIVOS TEMPORALES
+# =============================================================================
+# Archivos temporales
+*.tmp
+*.temp
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# =============================================================================
+# ARCHIVOS DE DOCKER
+# =============================================================================
+# Archivos relacionados con Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# =============================================================================
+# ARCHIVOS DE CONFIGURACIÓN LOCAL
+# =============================================================================
+# Configuración local
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# =============================================================================
+# ARCHIVOS DE BUILD
+# =============================================================================
+# Archivos generados durante el build
+dist/
+build/
+out/
