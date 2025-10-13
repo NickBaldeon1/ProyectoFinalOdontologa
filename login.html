@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Dr. Keyla Kely</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-box">
+        <div class="logo">
+          <i class="fas fa-tooth"></i>
+          <h2>Dr. Keyla Kely</h2>
+        </div>
+        <h3>Bienvenida de Nuevo</h3>
+        <p>Ingresa tus credenciales para acceder al dashboard.</p>
+        <form id="login-form">
+          <div class="input-group">
+            <label for="username">Usuario</label>
+            <div class="input-field">
+              <i class="fas fa-user"></i>
+              <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="ej. dra.keyla"
+                required
+              />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="password">Contraseña</label>
+            <div class="input-field">
+              <i class="fas fa-lock"></i>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="********"
+                required
+              />
+            </div>
+          </div>
+          <div class="options">
+            <div class="remember-me">
+              <input type="checkbox" id="remember" />
+              <label for="remember">Recordarme</label>
+            </div>
+            <a href="#">¿Olvidaste tu contraseña?</a>
+          </div>
+          <button type="submit" class="login-btn">Ingresar</button>
+        </form>
+      </div>
+      <div class="login-footer">
+        <p>&copy; 2025 Dr. Keyla Kely. Todos los derechos reservados.</p>
+      </div>
+    </div>
+    <script src="js/login.js"></script>
+  </body>
+</html>
